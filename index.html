@@ -33,6 +33,9 @@
 
   <main id="top">
     <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/hero-blueprint.jpg" alt="">
+      </div>
       <div class="hero-copy">
         <h1>Engineering<br>the future<br>of <em>flight.</em></h1>
         <p class="hero-intro">A student-led aerospace engineering society at Imperial College London where unmanned autonomous aerial vehicles are designed, built and flown.</p>
@@ -48,7 +51,7 @@
       <div class="intro-content">
         <h2>Built on experience.<br><span>Driven by what’s next.</span></h2>
         <div class="intro-text">
-          <p>Imperial College Aerial Vehicles is a student society in the Department of Aeronautics. For more than a decade, our members have taken on the challenge of designing and developing aircraft for the annual IMechE UAS Challenge.</p>
+          <p>Imperial College Aerial Vehicles is a student society in the Department of Aeronautics. For more than a decade, our members have taken on the challenge of designing and developing aircraft for the annual <a class="inline-link" href="https://www.imeche.org/events/challenges/uas-challenge" target="_blank" rel="noopener">IMechE UAS Challenge <span aria-hidden="true">↗</span></a>.</p>
           <p>After a period of rebuilding, ICAV is moving forward with a growing team and a renewed ambition: to turn rigorous engineering into capable, practical aircraft.</p>
         </div>
       </div>
@@ -66,9 +69,10 @@
           <strong>2027</strong>
           <small>NEXT COMPETITION CYCLE</small>
         </div>
-        <div class="stat stat-note">
-          <small>DESIGN<br>BUILD<br>FLY</small>
-          <span class="stat-arrow" aria-hidden="true">↗</span>
+        <div class="stat stat-logo">
+          <a href="https://www.imeche.org/events/challenges/uas-challenge" target="_blank" rel="noopener" aria-label="IMechE UAS Challenge website">
+            <img src="assets/imeche-uas-logo.jpg" alt="IMechE UAS Challenge">
+          </a>
         </div>
       </div>
     </section>
@@ -77,21 +81,13 @@
       <div class="section-wrap">
         <div class="section-heading">
           <div>
-            <h2>A new mission.<br><span>A new aircraft.</span></h2>
+            <h2>Same mission<br><span>New design</span></h2>
           </div>
-          <p>For the 2026/27 IMechE UAS Challenge, ICAV is developing an autonomous firefighting unmanned aircraft system designed for rapid response and support to ground crews.</p>
         </div>
 
         <div class="aircraft-feature">
           <div class="aircraft-visual">
-            <!-- Replace this block with an aircraft render or drawing:
-                 <img class="aircraft-image" src="assets/aircraft-2027.png" alt="ICAV 2027 quad tailsitter concept"> -->
-            <div class="visual-placeholder aircraft-placeholder">
-              <span class="placeholder-index">CONCEPT / 01</span>
-              <div class="blueprint-grid"></div>
-              <div class="aircraft-outline">QUAD<br>TAILSITTER</div>
-              <span class="placeholder-note">2027 AIRCRAFT RENDER / DRAWING</span>
-            </div>
+            <img class="aircraft-image" src="assets/aircraft-2027.png" alt="ICAV 2027 quad tailsitter concept">
           </div>
 
           <div class="aircraft-description">
@@ -109,6 +105,37 @@
           <div><strong>3 <small>kg</small></strong><span>PAYLOAD TARGET</span></div>
         </div>
         <p class="spec-footnote">Concept design targets from the team's 2026/27 concept paper. Figures are preliminary and should not be interpreted as verified flight-test performance.</p>
+
+        <div class="analysis-block">
+          <div class="analysis-header">
+            <p class="eyebrow eyebrow-blue">SIMULATION &amp; VALIDATION</p>
+            <h3>Aerodynamic &amp; structural modelling.</h3>
+          </div>
+
+          <div class="analysis-grid">
+            <figure class="analysis-card">
+              <div class="analysis-media">
+                <img src="assets/cfd.jpg" alt="Ansys CFD surface pressure distribution and wingtip vortex streamlines">
+              </div>
+              <figcaption class="analysis-caption">
+                <span class="analysis-tag">CFD · ANSYS 2026 R1</span>
+                <h4>Surface Pressure &amp; Wake Streamlines</h4>
+                <p>Full-span aerodynamic simulation evaluating pressure distribution across the blended fuselage and swept wing, alongside wingtip vortex behaviour in forward flight.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="analysis-card">
+              <div class="analysis-media">
+                <img src="assets/fea.png" alt="Ansys Static Structural composite ply von Mises stress distribution on wing">
+              </div>
+              <figcaption class="analysis-caption">
+                <span class="analysis-tag">FEA · COMPOSITE PLY ANALYSIS</span>
+                <h4>Wing Structural &amp; Layup Stress</h4>
+                <p>Static structural finite element analysis of the composite wing shell, mapping equivalent von Mises stress concentrations at the root junction under aerodynamic load.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -241,7 +268,7 @@
         </div>
       </div>
 
-      <!-- 3. Engineering Sub-teams (Merged into Team) -->
+      <!-- 3. Engineering Sub-teams & Manufacturing (Merged into Team) -->
       <div class="team-subblock">
         <div class="engineering-heading">
           <h3>Engineering is<br><span>a team effort.</span></h3>
@@ -280,6 +307,43 @@
             </div>
           </article>
         </div>
+
+        <div class="manufacturing-showcase">
+          <div class="manufacturing-header">
+            <p class="eyebrow eyebrow-blue">WORKSHOP &amp; FABRICATION</p>
+            <h4>From CAD to physical airframe.</h4>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card">
+              <div class="media-frame">
+                <video autoplay loop muted playsinline preload="metadata">
+                  <source src="assets/timelapse-3dprint.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption class="media-caption">
+                <span class="media-tag">ADDITIVE MANUFACTURING</span>
+                <h5>3D-Printed Internal Wing Structure</h5>
+                <p>Timelapse of an internal diagonal-ribbed wing section printed vertically to achieve high stiffness-to-weight ratio with minimal support material.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="media-card">
+              <div class="media-frame">
+                <video autoplay loop muted playsinline preload="metadata">
+                  <source src="assets/cnc-milling.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption class="media-caption">
+                <span class="media-tag">CNC MACHINING</span>
+                <h5>Precision Foam Tooling &amp; Moulds</h5>
+                <p>Multi-axis CNC routing of high-density tooling foam to produce accurate aerodynamic moulds for composite layup.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -287,21 +351,21 @@
       <div class="section-wrap">
         <div class="planes-heading">
           <h2>Previous<br><span>designs.</span></h2>
-          <p>Here are our previous competition entries. Click on an aircraft to learn more about its design.</p>
+          <p>Click on an aircraft to learn more about its design.</p>
         </div>
 
         <div class="planes-grid">
           <button
             class="plane-card"
             type="button"
-            data-title="Aircraft One (2025–26)"
+            data-title="Stratus (2025–26)"
             data-subtitle="Autonomous Payload Delivery"
-            data-image="assets/plane-1.jpg"
+            data-image="assets/stratus.jpeg"
             data-description="Designed for high-efficiency cruise and precision payload drops, featuring a lightweight carbon-fibre fuselage and modular wing assembly."
           >
-            <img src="assets/plane-1.jpg" alt="Aircraft One">
+            <img src="assets/stratus.jpeg" alt="Stratus">
             <div class="plane-card-body">
-              <h3>Aircraft One</h3>
+              <h3>Stratus</h3>
               <p>2025–26 / IMechE UAS Challenge</p>
             </div>
           </button>
@@ -309,14 +373,14 @@
           <button
             class="plane-card"
             type="button"
-            data-title="Aircraft Two (2024–25)"
+            data-title="Phoenix (2024–25)"
             data-subtitle="Rapid Response &amp; Surveillance"
-            data-image="assets/plane-2.jpg"
+            data-image="assets/phoenix.png"
             data-description="Built to carry modular sensors and deploy an autonomous payload in challenging wind conditions with quick turnaround times."
           >
-            <img src="assets/plane-2.jpg" alt="Aircraft Two">
+            <img src="assets/phoenix.png" alt="Phoenix">
             <div class="plane-card-body">
-              <h3>Aircraft Two</h3>
+              <h3>Phoenix</h3>
               <p>2024–25 / IMechE UAS Challenge</p>
             </div>
           </button>
@@ -324,15 +388,15 @@
           <button
             class="plane-card"
             type="button"
-            data-title="Aircraft Three (2023–24)"
+            data-title="Stratus Prototype (2023–24)"
             data-subtitle="Long-Endurance Fixed-Wing"
-            data-image="assets/plane-3.jpg"
+            data-image="assets/prototype.jpeg"
             data-description="A high-aspect-ratio fixed-wing platform optimised for loiter endurance, structural simplicity, and reliable autonomous navigation."
           >
-            <img src="assets/plane-3.jpg" alt="Aircraft Three">
+            <img src="assets/prototype.jpeg" alt="Stratus Prototype">
             <div class="plane-card-body">
-              <h3>Aircraft Three</h3>
-              <p>2023–24 / IMechE UAS Challenge</p>
+              <h3>Stratus Prototype</h3>
+              <p>2025–26 / IMechE UAS Challenge</p>
             </div>
           </button>
         </div>
