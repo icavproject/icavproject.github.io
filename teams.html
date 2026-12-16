@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ICAV engineering sub-teams, CFD/FEA simulation, workshop fabrication, and previous aircraft.">
+  <meta name="theme-color" content="#000000">
+  <title>Teams — ICAV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cad-grid-bg">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ICAV home">
+      <img class="brand-logo" src="assets/icav-logo-white.png" alt="ICAV — Imperial College Aerial Vehicles">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="teams.html" class="active">Teams</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a class="btn btn-outline btn-nav" href="sponsors.html#contact">PARTNER WITH US</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid-band">
+      <div class="container split-50">
+        <div class="cell-pad cell-border-right glow-left">
+          <h1>ENGINEERING TEAMS</h1>
+          <p class="lead-copy">40+ student engineers across four technical groups taking the 2027 quad tailsitter from sizing to flight test.</p>
+        </div>
+        <div class="cell-bleed">
+          <img src="assets/teamphoto.jpeg" alt="Imperial College Aerial Vehicles team in the workshop">
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-teams: alternating 50/50 visual-first grid -->
+    <section id="aerodynamics" class="grid-band border-top">
+      <div class="container split-50">
+        <div class="cell-bleed cell-contain cell-border-right">
+          <img src="assets/cfd.jpg" alt="Ansys 2026 R1 CFD surface pressure and wingtip vortex streamlines">
+        </div>
+        <div class="cell-pad">
+          <span class="mono-tag">CFD · ANSYS 2026 R1</span>
+          <h2>AERODYNAMICS</h2>
+          <p class="body-copy">Blended-body and swept-wing planform sizing, full-span CFD pressure and wake streamlines, and stability modelling across hover, transition, and 18 m/s cruise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="structures" class="grid-band border-top">
+      <div class="container split-50">
+        <div class="cell-pad cell-border-right">
+          <span class="mono-tag">FEA · COMPOSITE LAYUP</span>
+          <h2>STRUCTURES &amp; MANUFACTURING</h2>
+          <p class="body-copy">Composite wing shell layups, root-junction FEA stress validation, CNC-routed foam moulds, and vertically 3D-printed diagonal-ribbed internal wing structures.</p>
+        </div>
+        <div class="cell-bleed cell-contain">
+          <img src="assets/fea.png" alt="Ansys Static Structural composite ply von Mises stress distribution">
+        </div>
+      </div>
+    </section>
+
+    <section id="avionics" class="grid-band border-top">
+      <div class="container split-50">
+        <div class="cell-bleed cell-border-right">
+          <img src="assets/avionics.jpg" alt="Avionics flight controller and telemetry schematic">
+        </div>
+        <div class="cell-pad">
+          <span class="mono-tag">GNC · TELEMETRY</span>
+          <h2>AVIONICS &amp; CONTROL</h2>
+          <p class="body-copy">Autonomous flight-control architecture, attitude transition controllers, redundant power distribution, sensor fusion, and ground-station telemetry links.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="payload" class="grid-band border-top">
+      <div class="container split-50">
+        <div class="cell-pad cell-border-right">
+          <span class="mono-tag">PAYLOAD · 3 KG TARGET</span>
+          <h2>PAYLOAD SYSTEMS</h2>
+          <p class="body-copy">Internal 3 kg water tank and servo-actuated release valve, packaged on the centre of gravity for minimal trim shift during mission drops.</p>
+        </div>
+        <div class="cell-bleed">
+          <img src="assets/payload.jpg" alt="Payload water tank and release valve schematic">
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept Geometry Drawings & Workshop Fabrication -->
+    <section class="grid-band border-top">
+      <div class="container split-50">
+        <figure class="video-cell cell-border-right">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="assets/timelapse-3dprint.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span class="mono-tag">ADDITIVE MANUFACTURING</span>
+            <strong>3D-Printed Internal Wing Structure</strong>
+          </figcaption>
+        </figure>
+        <figure class="video-cell">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="assets/cnc-milling.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span class="mono-tag">CNC MACHINING</span>
+            <strong>Precision Foam Tooling &amp; Moulds</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Previous Aircraft -->
+    <section id="previous-designs" class="grid-band border-top">
+      <div class="container breather-row">
+        <h2>PREVIOUS AIRCRAFT</h2>
+      </div>
+    </section>
+
+    <section class="grid-band border-top">
+      <div class="container planes-3col">
+        <button
+          class="plane-card"
+          type="button"
+          data-title="Stratus (2025–26)"
+          data-subtitle="Autonomous Payload Delivery"
+          data-image="assets/stratus.jpeg"
+          data-description="Designed for high-efficiency cruise and precision payload drops, featuring a lightweight carbon-fibre fuselage and modular wing assembly."
+        >
+          <img src="assets/stratus.jpeg" alt="Stratus">
+          <div class="plane-card-body">
+            <h3>STRATUS</h3>
+            <p>2025–26 · IMechE UAS Challenge</p>
+          </div>
+        </button>
+
+        <button
+          class="plane-card"
+          type="button"
+          data-title="Phoenix (2024–25)"
+          data-subtitle="Rapid Response &amp; Surveillance"
+          data-image="assets/phoenix.png"
+          data-description="Built to carry modular sensors and deploy an autonomous payload in challenging wind conditions with quick turnaround times."
+        >
+          <img src="assets/phoenix.png" alt="Phoenix">
+          <div class="plane-card-body">
+            <h3>PHOENIX</h3>
+            <p>2024–25 · IMechE UAS Challenge</p>
+          </div>
+        </button>
+
+        <button
+          class="plane-card"
+          type="button"
+          data-title="Stratus Prototype (2023–24)"
+          data-subtitle="Long-Endurance Fixed-Wing"
+          data-image="assets/prototype.jpeg"
+          data-description="A high-aspect-ratio fixed-wing platform optimised for loiter endurance, structural simplicity, and reliable autonomous navigation."
+        >
+          <img src="assets/prototype.jpeg" alt="Stratus Prototype">
+          <div class="plane-card-body">
+            <h3>STRATUS PROTOTYPE</h3>
+            <p>2023–24 · IMechE UAS Challenge</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Committee -->
+    <section id="committee" class="grid-band border-top">
+      <div class="container breather-row">
+        <h2>COMMITTEE</h2>
+      </div>
+    </section>
+
+    <section class="grid-band border-top">
+      <div class="container committee-3col">
+        <article class="member-cell">
+          <span class="mono-tag">01 · PRESIDENT</span>
+          <h3>First Last</h3>
+          <p>MEng Aeronautical Engineering ’27</p>
+        </article>
+        <article class="member-cell">
+          <span class="mono-tag">02 · CHIEF ENGINEER</span>
+          <h3>First Last</h3>
+          <p>MEng Aeronautical Engineering ’27</p>
+        </article>
+        <article class="member-cell">
+          <span class="mono-tag">03 · AVIONICS LEAD</span>
+          <h3>First Last</h3>
+          <p>MEng Electrical &amp; Electronic Eng ’28</p>
+        </article>
+        <article class="member-cell">
+          <span class="mono-tag">04 · STRUCTURES LEAD</span>
+          <h3>First Last</h3>
+          <p>MEng Aeronautical Engineering ’28</p>
+        </article>
+        <article class="member-cell">
+          <span class="mono-tag">05 · TREASURER &amp; SPONSORSHIP</span>
+          <h3>First Last</h3>
+          <p>MEng Mechanical Engineering ’28</p>
+        </article>
+        <article class="member-cell">
+          <span class="mono-tag">06 · PAYLOAD LEAD</span>
+          <h3>First Last</h3>
+          <p>MEng Mechanical Engineering ’28</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Popup Modal for Planes -->
+  <div id="plane-modal" class="plane-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="plane-modal-dialog">
+      <div class="plane-modal-header">
+        <div>
+          <h2 id="modal-title"></h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="plane-modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="plane-modal-body">
+        <img id="modal-image" src="" alt="">
+        <p id="modal-description"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-glow">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img class="brand-logo" src="assets/icav-logo-white.png" alt="ICAV">
+          <p class="footer-lockup"><strong>ICAV.</strong> IMPERIAL COLLEGE LONDON.</p>
+        </div>
+        <div class="footer-col">
+          <a href="index.html">Home</a>
+          <a href="teams.html">Teams</a>
+          <a href="sponsors.html">Sponsors</a>
+        </div>
+        <div class="footer-col">
+          <a href="mailto:icavproject@gmail.com">icavproject@gmail.com</a>
+          <span>Department of Aeronautics</span>
+          <span>© <span id="year"></span> ICAV</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

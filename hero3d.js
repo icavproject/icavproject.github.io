@@ -545,7 +545,7 @@
     site.updateMatrixWorld(true);
     try { ANISO = Math.min(8, R.capabilities.getMaxAnisotropy()); } catch (e) {}
     try {
-      const es = new V.Scene(), gm = new V.Mesh(new V.CircleGeometry(39, 32), new V.MeshBasicMaterial({ color: C(0x110b09) }));
+      const es = new V.Scene(), gm = new V.Mesh(new V.CircleGeometry(39, 32), new V.MeshBasicMaterial({ color: C(0x060f1a) }));
       es.add(new V.Mesh(new V.SphereGeometry(40, 32, 16), skyMat)); gm.rotation.x = -Math.PI / 2; gm.position.y = -2; es.add(gm);
       const pm = new V.PMREMGenerator(R); ENV = pm.fromScene(es, 0.02).texture; pm.dispose();
     } catch (e) { ENV = null; }
@@ -706,19 +706,19 @@
   R.toneMappingExposure = 1.05;
 
   const S = new V.Scene();
-  S.fog = new V.FogExp2(C(0x3a1f18), 0.0036);
+  S.fog = new V.FogExp2(C(0x06101c), 0.0028);
   const cam = new V.PerspectiveCamera(36, 1, 0.2, 2400);
 
   const skyMat = new V.ShaderMaterial({
     side: V.BackSide, depthWrite: false, fog: false,
     uniforms: { dir: { value: new V.Vector3(0.69, 0, -0.73) }, sunD: { value: new V.Vector3(-0.345, 0.30, 0.89).normalize() }, day: { value: 0.5 } },
     vertexShader: 'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader: 'uniform vec3 dir;uniform vec3 sunD;uniform float day;varying vec3 vP;void main(){float y=vP.y;vec3 top=vec3(.055,.045,.05);vec3 mid=vec3(.17,.10,.09);vec3 hz=vec3(.72,.27,.14);float f=max(dot(normalize(vec3(vP.x,0.,vP.z)),dir),0.);float g=pow(f,3.0);vec3 c=mix(mid,top,smoothstep(.0,.55,y));c=mix(c,mix(vec3(.36,.16,.11),hz,g),smoothstep(.22,.0,abs(y-.01))*(.45+.55*g));if(y<0.)c=mix(c,vec3(.07,.05,.045),smoothstep(0.,-.08,y));vec3 d=mix(vec3(.66,.66,.68),vec3(.30,.44,.66),smoothstep(.0,.6,y));d=mix(d,mix(vec3(.90,.78,.68),vec3(.98,.80,.70),g),smoothstep(.28,.0,abs(y-.01)));float sd=max(dot(vP,sunD),0.);d+=vec3(1.,.72,.42)*(pow(sd,6.)*.35+pow(sd,60.)*.5)+vec3(1.,.9,.75)*smoothstep(.9994,.9998,sd);if(y<0.)d=mix(d,vec3(.42,.40,.38),smoothstep(0.,-.08,y));c=mix(c,min(d,vec3(1.)),day);gl_FragColor=vec4(c,1.);}'
+    fragmentShader: 'uniform vec3 dir;uniform vec3 sunD;uniform float day;varying vec3 vP;void main(){float y=vP.y;vec3 top=vec3(.0,.015,.045);vec3 mid=vec3(.008,.045,.105);vec3 hz=vec3(.03,.16,.30);float f=max(dot(normalize(vec3(vP.x,0.,vP.z)),dir),0.);float g=pow(f,3.0);vec3 c=mix(mid,top,smoothstep(.0,.55,y));c=mix(c,mix(vec3(.02,.09,.18),hz,g),smoothstep(.22,.0,abs(y-.01))*(.45+.55*g));if(y<0.)c=mix(c,vec3(.0,.01,.03),smoothstep(0.,-.08,y));vec3 d=mix(vec3(.64,.74,.84),vec3(.18,.40,.66),smoothstep(.0,.6,y));d=mix(d,mix(vec3(.78,.86,.94),vec3(.88,.94,1.0),g),smoothstep(.28,.0,abs(y-.01)));float sd=max(dot(vP,sunD),0.);d+=vec3(.88,.94,1.)*(pow(sd,6.)*.22+pow(sd,60.)*.38)+vec3(1.,.98,.95)*smoothstep(.9994,.9998,sd);if(y<0.)d=mix(d,vec3(.38,.44,.52),smoothstep(0.,-.08,y));c=mix(c,min(d,vec3(1.)),day);gl_FragColor=vec4(c,1.);}'
   });
-  const sky = new V.Mesh(new V.SphereGeometry(600, 32, 16), skyMat);
+  const sky = new V.Mesh(new V.SphereGeometry(2200, 32, 16), skyMat);
   S.add(sky);
 
-  const ground = new V.Mesh(new V.PlaneGeometry(6000, 6000), new V.MeshStandardMaterial({ color: C(0x2b2622), roughness: 1 }));
+  const ground = new V.Mesh(new V.PlaneGeometry(6000, 6000), new V.MeshStandardMaterial({ color: C(0x131d2b), roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   S.add(ground);
 
@@ -733,14 +733,14 @@
   flood.position.set(30, 2, 8); flood.target.position.set(TS.x, 44, TS.z);
 
   const DIR = new V.Vector3(0.69, 0, -0.73), RY = Math.atan2(-0.69, 0.73);
-  const ridges = [[1200, 46, 1.1, 0x2a1714, 420, 0.55], [900, 30, 3.7, 0x1f1411, 250, 0.75]].map(([w, h, s, c, d, f]) => {
+  const ridges = [].map(([w, h, s, c, d, f]) => {
     const m = ridge(w, h, s, c, true); m.rotation.y = RY; m.userData = { d, f }; S.add(m); return m;
   });
 
   const fireTex = dotTex('rgba(255,210,150,1)', 'rgba(255,90,30,.55)');
   const fires = new V.Group(); S.add(fires);
   for (let i = 0; i < 46; i++) {
-    const sp = new V.Sprite(new V.SpriteMaterial({ map: fireTex, blending: V.AdditiveBlending, depthWrite: false, transparent: true, fog: false, opacity: 0.75 }));
+    const sp = new V.Sprite(new V.SpriteMaterial({ map: fireTex, blending: V.AdditiveBlending, depthWrite: false, transparent: true, fog: false, opacity: 0.30 }));
     const x = -120 + i * 5.4 + Math.sin(i * 3.1) * 3;
     sp.position.set(x, 6 + Math.sin(i * 1.7) * 2.5, 0);
     const s = 5 + Math.abs(Math.sin(i * 2.3)) * 9;
@@ -749,12 +749,12 @@
   fires.rotation.y = RY;
 
   const DUSK = 0.5;
-  const hemi = new V.HemisphereLight(0x8d7f86, 0x2a120c, 0.75); S.add(hemi);
+  const hemi = new V.HemisphereLight(0xa4c2e0, 0x0b1826, 0.85); S.add(hemi);
   const sun = new V.DirectionalLight(0xffd2a0, 0); S.add(sun); S.add(sun.target);
   const SUND = new V.Vector3(-0.345, 0.30, 0.89).normalize().multiplyScalar(120);
-  const LC = { hN: C(0x8d7f86), hD: C(0xc6cedc), gN: C(0x2a120c), gD: C(0x5c4c3e), fN: C(0x3a1f18), fD: C(0xcbb6a6) };
+  const LC = { hN: C(0xa4c2e0), hD: C(0xd2e2f2), gN: C(0x0b1826), gD: C(0x3a4a5a), fN: C(0x06101c), fD: C(0xaec4da) };
   const key = new V.DirectionalLight(0xcdd6ea, 1.1); key.position.set(-4, 8, 6); S.add(key);
-  const glow = new V.DirectionalLight(0xff6a3a, 1.6); S.add(glow); S.add(glow.target);
+  const glow = new V.DirectionalLight(0x38bdf8, 0.85); S.add(glow); S.add(glow.target);
 
   const A = aircraft(); S.add(A.root); A.root.rotation.y = -Math.PI / 2;
 
@@ -817,13 +817,13 @@
       siteTick(t, P, A.root.position, RM ? 0 : 0.15 + 0.85 * ss(0.02, 0.12, P));
 
       const a = ss(0.12, 0.42, P), b = ss(0.45, 0.8, P);
-      const off = new V.Vector3(lerp(lerp(-3.4, -3.2, a), -4.6, b), lerp(lerp(0.3, -1.4, a), 1.0, b), lerp(lerp(3.6, 3.4, a), 4.6, b));
+      const off = new V.Vector3(lerp(lerp(-3.3, -3.0, a), -3.2, b), lerp(lerp(0.3, -1.2, a), 0.75, b), lerp(lerp(3.5, 3.2, a), 3.2, b));
       const mob = innerWidth < 700; off.multiplyScalar(mob ? 1.3 : 1.0);
       const look = A.root.position;
       cam.position.copy(look).add(off);
       cam.lookAt(look); cam.rotateY(0.05);
       cam.rotateX(mob ? lerp(lerp(-0.1, 0.12, a), 0, b) : lerp(lerp(0.41, 0.18, a), 0, b));
-      cam.translateX(mob ? -0.4 : -1.2); cam.position.y = Math.max(0.3, cam.position.y);
+      cam.translateX(mob ? -0.35 : -0.95); cam.position.y = Math.max(0.3, cam.position.y);
 
       sky.position.copy(cam.position);
       const sink = -70 * (1 - ss(0.45, 0.85, P));
