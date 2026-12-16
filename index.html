@@ -139,6 +139,37 @@
       </div>
     </section>
 
+    <!-- SCROLL-DRIVEN 3D TRANSITION SECTION -->
+    <section id="hero" class="hero-flight" aria-label="Flight profile simulation">
+      <div class="flight-stage">
+        <canvas id="sky" aria-hidden="true"></canvas>
+
+        <div class="flight-readout" aria-hidden="true">
+          <span>Mode <strong id="r-mode">standby</strong></span>
+          <span>Pitch <strong id="r-pitch">90°</strong></span>
+        </div>
+        <div class="flight-modelnote">Queen's Lawn modelled from public descriptions · concept aircraft</div>
+
+        <div class="flight-hud">
+          <div class="flight-title" id="title">
+            <p class="eyebrow eyebrow-blue">CONCEPT FLIGHT PROFILE</p>
+            <h2>Vertical lift.<br>Horizontal<br><em>transition.</em></h2>
+            <p class="hero-intro">Scroll through the five-stage autonomous mission profile of our 2027 quad tailsitter concept.</p>
+          </div>
+
+          <ol class="flight-phases" id="phases" aria-label="Flight phases">
+            <li class="on"><i></i><strong>Lift-off</strong><span>Standing on its tail on Queen's Lawn, four rotors spin up.</span></li>
+            <li><i></i><strong>Climb</strong><span>Straight up past the Queen's Tower. No runway needed.</span></li>
+            <li><i></i><strong>Transition</strong><span>It tips forward and becomes a wing.</span></li>
+            <li><i></i><strong>Cruise</strong><span>Wing-borne and efficient, out to the fire.</span></li>
+            <li><i></i><strong>Release</strong><span>Water away. Then it stays to watch.</span></li>
+          </ol>
+        </div>
+
+        <div class="flight-cue" id="cue">Scroll to fly</div>
+      </div>
+    </section>
+
     <section id="team" class="team-section section-wrap">
       <!-- 1. Team Intro & Photo -->
       <div class="team-layout">
@@ -268,7 +299,7 @@
         </div>
       </div>
 
-      <!-- 3. Engineering Sub-teams & Manufacturing (Merged into Team) -->
+      <!-- 3. Engineering Sub-teams & Manufacturing -->
       <div class="team-subblock">
         <div class="engineering-heading">
           <h3>Engineering is<br><span>a team effort.</span></h3>
@@ -411,7 +442,6 @@
         <div class="support-copy">
           <p>Developing an aircraft requires more than a good idea. It takes materials, components, specialist equipment and the support of people who believe in practical engineering education.</p>
           <p>We welcome conversations with companies, alumni and individuals interested in supporting or joining student-led aerospace engineering at Imperial.</p>
-          <!-- Replace the email addresses or URLs below with the society's contact email / recruitment form. -->
           <div class="support-actions">
             <a class="button button-outline" href="mailto:REPLACE-WITH-ICAV-EMAIL?subject=Supporting%20ICAV">Discuss sponsorship <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="mailto:REPLACE-WITH-ICAV-EMAIL?subject=ICAV%20Recruitment">Recruitment <span aria-hidden="true">↗</span></a>
@@ -452,6 +482,8 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="hero3d.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
