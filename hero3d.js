@@ -817,7 +817,7 @@
       siteTick(t, P, A.root.position, RM ? 0 : 0.15 + 0.85 * ss(0.02, 0.12, P));
 
       const a = ss(0.12, 0.42, P), b = ss(0.45, 0.82, P), z = ss(0.15, 0.92, P);
-      const off = new V.Vector3(lerp(lerp(-4.6, -3.2, a), -0.5, b), lerp(lerp(0.3, -0.65, a), 0.2, b), lerp(lerp(4.9, 3.4, a), 3, b));
+      const off = new V.Vector3(lerp(lerp(-2.0, -3.2, a), -0.5, b), lerp(lerp(0.3, -0.65, a), 0.2, b), lerp(lerp(2.0, 3.4, a), 3, b));
       const mob = innerWidth < 700;
       const baseFov = (mob ? 64 : 62) - 15;
       cam.fov = lerp(baseFov , baseFov - 15, z);
@@ -826,8 +826,8 @@
       const look = A.root.position;
       cam.position.copy(look).add(off);
       cam.lookAt(look); cam.rotateY(0.05);
-      cam.rotateX(mob ? lerp(lerp(-0.08, 0.1, a), 0, b) : lerp(lerp(0.38, 0.14, a), 0, b));
-      cam.translateX(mob ? lerp(-0.35, -0.15, z) : lerp(-0.85, -0.35, z)); cam.position.y = Math.max(0.3, cam.position.y);
+      cam.rotateX(mob ? lerp(lerp(-0.08, 0.1, a), 0, b) : lerp(lerp(0.28, 0.14, a), 0, b));
+      cam.translateX(mob ? lerp(-0.35, -0.15, z) : lerp(-0.85, 0.25, z)); cam.position.y = Math.max(0.3, cam.position.y);
 
       sky.position.copy(cam.position);
       const sink = -70 * (1 - ss(0.45, 0.85, P));
