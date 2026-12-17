@@ -86,7 +86,7 @@ a {
 }
 
 .brand-logo {
-  height: 34px;
+  height: 44px;
   width: auto;
   filter: invert(1);
   mix-blend-mode: screen;
@@ -396,7 +396,7 @@ h2 {
 
 .flight-modelnote {
   position: absolute;
-  right: calc(max(4vw, 24px) + 230px);
+  right: calc(max(4vw, 24px));
   bottom: clamp(28px, 5vh, 52px);
   font-family: 'Roboto Mono', monospace;
   font-size: 11.5px;
@@ -498,6 +498,11 @@ h2 {
   background: var(--surface);
 }
 
+.partner-photo-cell {
+  min-height: 300px;
+  max-height: 430px;
+}
+
 .cell-bleed img {
   width: 100%;
   height: 100%;
@@ -522,8 +527,8 @@ h2 {
 }
 
 .breather-row {
-  min-height: 136px;
-  padding: 32px 44px;
+  min-height: 50px;
+  padding: 32px 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1240,6 +1245,21 @@ h2 {
   }
   .main-nav.open {
     display: flex;
+  }
+  .brand-logo {
+    height: 36px;
+  }
+  .flight-phases {
+    left: 14px;
+    right: 14px;
+    gap: 6px;
+    grid-auto-columns: auto;
+    justify-content: space-between;
+  }
+  .flight-phases strong {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
   .flight-phases span,
   .flight-readout,

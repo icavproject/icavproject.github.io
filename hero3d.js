@@ -345,13 +345,13 @@
 
   function towerHQ(T) {
     const g = new V.Group(), Tq = new V.Group(); g.add(Tq);
-    const fl = { emissive: C(0xffd7a8), emissiveIntensity: 0.13 };
-    const stone = tmat(T.stone, [1 / 2.7, 1 / 1.8], Object.assign({ emissiveMap: null }, fl)); stone.emissiveMap = stone.map;
+    const fl = { emissive: C(0xdce6f2), emissiveIntensity: 0.02 };
+    const stone = tmat(T.stone, [1 / 2.7, 1 / 1.8], Object.assign({ color: C(0xc2cad6), emissiveMap: null }, fl)); stone.emissiveMap = stone.map;
     const brick = tmat(T.brickRed, [1 / 2.025, 1 / 1.95], Object.assign({}, fl)); brick.emissiveMap = brick.map;
     const cu = tmat(T.copper, [4, 3], { roughness: 0.45, metalness: 0.55, envMap: ENV, envMapIntensity: 0.9, emissive: C(0x16302a), emissiveIntensity: 0.6 });
     const gold = new V.MeshStandardMaterial({ color: C(0xd9a845), roughness: 0.22, metalness: 1, envMap: ENV, envMapIntensity: 1.6, emissive: C(0x5a3c10), emissiveIntensity: 0.5 });
     const dark = new V.MeshStandardMaterial({ color: C(0x15110f), roughness: 1 });
-    const archM = new V.MeshStandardMaterial({ map: archTex(), alphaTest: 0.5, roughness: 0.8, emissive: C(0xffd7a8), emissiveIntensity: 0.08 }); archM.emissiveMap = archM.map;
+    const archM = new V.MeshStandardMaterial({ map: archTex(), alphaTest: 0.5, roughness: 0.85, color: C(0xc8cfd9), emissive: C(0xdce6f2), emissiveIntensity: 0.02 }); archM.emissiveMap = archM.map;
     const add = (geo, m, x, y, z, ry) => { const o = new V.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; Tq.add(o); return o; };
     add(wbox(10, 56, 10), stone, 0, 28, 0);
     for (let m = 3.2; m < 54; m += 3.6) { add(wbox(10.04, 0.8, 10.04), brick, 0, m + 0.4, 0); add(wbox(10.22, 0.14, 10.22), stone, 0, m + 0.87, 0); }
@@ -462,9 +462,9 @@
     const crown = new V.IcosahedronGeometry(1, 1), cm = [], cc = [], tk = []; tp.forEach(([x, z, s]) => { const w = (5 + tr() * 3) * s, h = (5.5 + tr() * 2.5) * s; cm.push(M(x, h + 3.5 * s, z, tr() * 6.3, w, h, w * (0.85 + tr() * 0.3))); tk.push(M(x, 2.2 * s, z, 0, 0.5 * s, 4.4 * s, 0.5 * s)); const g = 0.6 + tr() * 0.6; cc.push(new V.Color().setRGB(0.21 * g + tr() * 0.05, 0.29 * g, 0.15 * g).convertSRGBToLinear()); });
     const im = (geo, mat, ms, cols) => { const m = new V.InstancedMesh(geo, mat, ms.length); ms.forEach((q, i) => { m.setMatrixAt(i, q); if (cols) m.setColorAt(i, cols[i]); }); L.add(m); return m; };
     im(crown, new V.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), cm, cc); im(new V.CylinderGeometry(0.4, 0.6, 1, 4, 1, true), new V.MeshStandardMaterial({ color: C(0x3a3328), roughness: 1 }), tk);
-    const NB = innerWidth < 700 ? 1600 : 3200, br = rnd(91), bm = [], bc = [], PAL = ['#5b4436', '#6b5040', '#d2c8b6', '#b9ae9c', '#7a3a2a', '#8d8577', '#4a4038', '#c4b49a'].map((h) => C(h));
-    const freeB = (x, z, r) => !(pip(PARK, x, z) || (x > -185 - r && x < 330 + r && z > -200 - r && z < 180 + r) || (x > -215 - r && x < -90 + r && z > -292 - r && z < -176 + r) || (x > 735 - r && x < 792 + r && z > -345 - r && z < -300 + r)) && lineD(x, z, PARK.concat([PARK[0]])) > 14 + r;
-    for (let gx = -1500; gx < 2300 && bm.length < NB; gx += 88) for (let gz = -1900; gz < 800 && bm.length < NB; gz += 84) { const cx = gx + (br() - 0.5) * 14, cz = gz + (br() - 0.5) * 14, ry = (br() - 0.5) * 0.25; const n = 1 + Math.floor(br() * 3); for (let k = 0; k < n; k++) { const w = n === 1 ? 62 : 62 / n - 3, x = cx + (n === 1 ? 0 : (k - (n - 1) / 2) * (62 / n)), d = 54 + br() * 10; if (!freeB(x, cz, Math.max(w, d) / 2)) continue; const h = br() < 0.04 ? 45 + br() * 50 : 16 + br() * 16; bm.push(M(x, 0, cz, ry, w, h, d)); bc.push(PAL[Math.floor(br() * PAL.length)]); } }
+    const NB = innerWidth < 700 ? 2200 : 4200, br = rnd(91), bm = [], bc = [], PAL = ['#5b4436', '#6b5040', '#d2c8b6', '#b9ae9c', '#7a3a2a', '#8d8577', '#4a4038', '#c4b49a'].map((h) => C(h));
+    const freeB = (x, z, r) => !(pip(PARK, x, z) || (x > -135 - r && x < 210 + r && z > -145 - r && z < 130 + r) || (x > -215 - r && x < -90 + r && z > -292 - r && z < -176 + r) || (x > 735 - r && x < 792 + r && z > -345 - r && z < -300 + r)) && lineD(x, z, PARK.concat([PARK[0]])) > 8 + r;
+    for (let gx = -1800; gx < 2600 && bm.length < NB; gx += 76) for (let gz = -2200; gz < 1400 && bm.length < NB; gz += 72) { const cx = gx + (br() - 0.5) * 14, cz = gz + (br() - 0.5) * 14, ry = (br() - 0.5) * 0.25; const n = 1 + Math.floor(br() * 3); for (let k = 0; k < n; k++) { const w = n === 1 ? 62 : 62 / n - 3, x = cx + (n === 1 ? 0 : (k - (n - 1) / 2) * (62 / n)), d = 54 + br() * 10; if (!freeB(x, cz, Math.max(w, d) / 2)) continue; const h = br() < 0.04 ? 45 + br() * 50 : 16 + br() * 16; bm.push(M(x, 0, cz, ry, w, h, d)); bc.push(PAL[Math.floor(br() * PAL.length)]); } }
     const bg = new V.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
     const cmat = new V.MeshStandardMaterial({ roughness: 0.9, envMap: ENV, envMapIntensity: 0.15 }); cmat.extensions = { derivatives: true };
     cmat.onBeforeCompile = (sh) => {
@@ -718,7 +718,7 @@
   const sky = new V.Mesh(new V.SphereGeometry(2200, 32, 16), skyMat);
   S.add(sky);
 
-  const ground = new V.Mesh(new V.PlaneGeometry(6000, 6000), new V.MeshStandardMaterial({ color: C(0x131d2b), roughness: 1 }));
+  const ground = new V.Mesh(new V.PlaneGeometry(6000, 6000), new V.MeshStandardMaterial({ color: C(0x263447), roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   S.add(ground);
 
@@ -728,7 +728,7 @@
   const TS = new V.Vector3(68.6, 0, -12.3);
   buildCampus();
 
-  const flood = new V.SpotLight(0xffc98f, 2.4, 0, 0.42, 0.7, 1);
+  const flood = new V.SpotLight(0xe4edf7, 0.45, 0, 0.42, 0.7, 1);
   site.add(flood); site.add(flood.target);
   flood.position.set(30, 2, 8); flood.target.position.set(TS.x, 44, TS.z);
 
@@ -748,11 +748,11 @@
   }
   fires.rotation.y = RY;
 
-  const DUSK = 0.5;
+  const DUSK = 0.88;
   const hemi = new V.HemisphereLight(0xa4c2e0, 0x0b1826, 0.85); S.add(hemi);
   const sun = new V.DirectionalLight(0xffd2a0, 0); S.add(sun); S.add(sun.target);
   const SUND = new V.Vector3(-0.345, 0.30, 0.89).normalize().multiplyScalar(120);
-  const LC = { hN: C(0xa4c2e0), hD: C(0xd2e2f2), gN: C(0x0b1826), gD: C(0x3a4a5a), fN: C(0x06101c), fD: C(0xaec4da) };
+  const LC = { hN: C(0xa4c2e0), hD: C(0xddebfa), gN: C(0x162436), gD: C(0x526478), fN: C(0x16283d), fD: C(0xbdd3ea) };
   const key = new V.DirectionalLight(0xcdd6ea, 1.1); key.position.set(-4, 8, 6); S.add(key);
   const glow = new V.DirectionalLight(0x38bdf8, 0.85); S.add(glow); S.add(glow.target);
 
@@ -762,12 +762,12 @@
   for (let i = 0; i < EN; i++) { ep[i * 3] = (Math.random() - 0.5) * 60; ep[i * 3 + 1] = Math.random() * 30; ep[i * 3 + 2] = (Math.random() - 0.5) * 60; ev.push(0.4 + Math.random() * 1.2, Math.random() * 6.28); }
   eg.setAttribute('position', new V.BufferAttribute(ep, 3));
   const embers = new V.Points(eg, new V.PointsMaterial({ size: 0.06, opacity: 0, map: dotTex('rgba(255,230,180,1)', 'rgba(255,110,40,.8)'), transparent: true, depthWrite: false, blending: V.AdditiveBlending, fog: false }));
-  S.add(embers);
+  embers.visible = false; S.add(embers);
 
   const WN = 600, wg = new V.BufferGeometry(), wp = new Float32Array(WN * 3).fill(-999), wv = new Float32Array(WN * 3), wl = new Float32Array(WN);
   wg.setAttribute('position', new V.BufferAttribute(wp, 3));
   const water = new V.Points(wg, new V.PointsMaterial({ size: 0.035, map: dotTex('rgba(235,248,255,1)', 'rgba(170,215,255,.6)'), transparent: true, depthWrite: false, blending: V.AdditiveBlending, fog: false }));
-  water.frustumCulled = false; S.add(water);
+  water.visible = false; water.frustumCulled = false; S.add(water);
   let wi = 0; const tmp = new V.Vector3();
 
   const ui = {
@@ -816,25 +816,29 @@
       spin(A.props, dt, RM ? 0 : lerp(8, 55, ss(0.02, 0.12, P)));
       siteTick(t, P, A.root.position, RM ? 0 : 0.15 + 0.85 * ss(0.02, 0.12, P));
 
-      const a = ss(0.12, 0.42, P), b = ss(0.45, 0.8, P);
-      const off = new V.Vector3(lerp(lerp(-3.3, -3.0, a), -3.2, b), lerp(lerp(0.3, -1.2, a), 0.75, b), lerp(lerp(3.5, 3.2, a), 3.2, b));
-      const mob = innerWidth < 700; off.multiplyScalar(mob ? 1.3 : 1.0);
+      const a = ss(0.12, 0.42, P), b = ss(0.45, 0.82, P), z = ss(0.15, 0.92, P);
+      const off = new V.Vector3(lerp(lerp(-4.6, -3.2, a), -0.5, b), lerp(lerp(0.3, -0.65, a), 0.2, b), lerp(lerp(4.9, 3.4, a), 3, b));
+      const mob = innerWidth < 700;
+      const baseFov = (mob ? 64 : 62) - 15;
+      cam.fov = lerp(baseFov , baseFov - 15, z);
+      cam.updateProjectionMatrix();
+      off.multiplyScalar(mob ? 1.25 : 1.0);
       const look = A.root.position;
       cam.position.copy(look).add(off);
       cam.lookAt(look); cam.rotateY(0.05);
-      cam.rotateX(mob ? lerp(lerp(-0.1, 0.12, a), 0, b) : lerp(lerp(0.41, 0.18, a), 0, b));
-      cam.translateX(mob ? -0.35 : -0.95); cam.position.y = Math.max(0.3, cam.position.y);
+      cam.rotateX(mob ? lerp(lerp(-0.08, 0.1, a), 0, b) : lerp(lerp(0.38, 0.14, a), 0, b));
+      cam.translateX(mob ? lerp(-0.35, -0.15, z) : lerp(-0.85, -0.35, z)); cam.position.y = Math.max(0.3, cam.position.y);
 
       sky.position.copy(cam.position);
       const sink = -70 * (1 - ss(0.45, 0.85, P));
       const dayK = DUSK;
       S.fog.density = lerp(0.0009, 0.0024, ss(0.42, 0.8, P));
       skyMat.uniforms.day.value = dayK;
-      R.toneMappingExposure = lerp(1.05, 1.2, dayK);
+      R.toneMappingExposure = lerp(0.95, 1.0, dayK);
       hemi.intensity = lerp(0.75, 1.15, dayK);
       hemi.color.copy(LC.hN).lerp(LC.hD, dayK);
       hemi.groundColor.copy(LC.gN).lerp(LC.gD, dayK);
-      sun.intensity = 2.4 * dayK;
+      sun.intensity = 1.55 * dayK;
       sun.position.copy(A.root.position).add(SUND);
       sun.target.position.copy(A.root.position);
       key.intensity = lerp(1.1, 0.45, dayK);
@@ -846,7 +850,7 @@
       fires.children.forEach((sp) => { const k = RM ? 1 : 0.82 + 0.18 * Math.sin(t * 3 + sp.userData.ph) + 0.08 * Math.sin(t * 11 + sp.userData.ph * 2); sp.scale.set(sp.userData.s * k, sp.userData.s * 1.3 * k, 1); });
       glow.position.copy(A.root.position).add(new V.Vector3(DIR.x * 40, -4, DIR.z * 40));
       glow.target.position.copy(A.root.position);
-      embers.material.opacity = ss(0.5, 0.8, P);
+      embers.material.opacity = 0;
 
       if (EN) {
         const pa = eg.attributes.position.array; const cx = A.root.position.x, cy = A.root.position.y;
@@ -860,7 +864,7 @@
       }
 
       const pa = wg.attributes.position.array;
-      if (P > 0.86 && P < 0.99 && !RM) {
+      if (false) {
         for (let k = 0; k < 6; k++) {
           A.body.localToWorld(tmp.set((Math.random() - 0.5) * 0.25, 0.01, -0.3));
           wp[wi * 3] = tmp.x; wp[wi * 3 + 1] = tmp.y; wp[wi * 3 + 2] = tmp.z;

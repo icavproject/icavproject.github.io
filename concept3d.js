@@ -6,6 +6,8 @@
   const R = new V.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2));
   R.outputEncoding = V.sRGBEncoding;
+  R.toneMapping = V.ACESFilmicToneMapping;
+  R.toneMappingExposure = 0.85;
 
   const S = new V.Scene();
   const cam = new V.PerspectiveCamera(34, 1, 0.1, 100);
@@ -16,18 +18,18 @@
   grid.position.y = -0.55;
   S.add(grid);
 
-  S.add(new V.HemisphereLight(0x93c5fd, 0x050d1a, 1.15));
-  const key = new V.DirectionalLight(0xffffff, 1.35);
+  S.add(new V.HemisphereLight(0x60a5fa, 0x02060d, 0.52));
+  const key = new V.DirectionalLight(0xe2e8f0, 0.72);
   key.position.set(3, 5, 4);
   S.add(key);
-  const rim = new V.DirectionalLight(0x38bdf8, 0.95);
+  const rim = new V.DirectionalLight(0x38bdf8, 0.55);
   rim.position.set(-4, 2, -3);
   S.add(rim);
 
   const solidMat = new V.MeshStandardMaterial({
-    color: 0xdbeafe,
-    roughness: 0.42,
-    metalness: 0.22,
+    color: 0x7b8ea8,
+    roughness: 0.52,
+    metalness: 0.32,
     side: V.DoubleSide
   });
   const wireMat = new V.MeshBasicMaterial({

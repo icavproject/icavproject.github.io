@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Imperial College Aerial Vehicles (ICAV) — student-led aerospace engineering society at Imperial College London competing in the IMechE UAS Challenge.">
+  <meta name="description" content="Imperial College Aerial Vehicles (ICAV) is a student-led aeronautical engineering society at Imperial College London competing in the IMechE UAS Challenge.">
   <meta name="theme-color" content="#000000">
-  <title>ICAV — Imperial College Aerial Vehicles</title>
+  <title>ICAV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body class="cad-grid-bg">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="ICAV home">
-      <img class="brand-logo" src="assets/icav-logo-white.png" alt="ICAV — Imperial College Aerial Vehicles">
+      <img class="brand-logo" src="assets/icav-2027-logo.png" alt="ICAV — Imperial College Aerial Vehicles">
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
@@ -36,32 +36,17 @@
       <div class="flight-stage">
         <canvas id="sky" aria-hidden="true"></canvas>
 
-        <div class="flight-readout" aria-hidden="true">
-          <span>MODE <strong id="r-mode">standby</strong></span>
-          <span>PITCH <strong id="r-pitch">90°</strong></span>
-        </div>
-        <div class="flight-modelnote">2027 CONCEPT · QUEEN'S LAWN MODEL</div>
+        <div class="flight-modelnote">Animation made using generative AI tools.</div>
 
         <div class="flight-hud">
           <div class="flight-title" id="title">
             <h1>IMPERIAL COLLEGE<br>AERIAL VEHICLES</h1>
-            <p class="hero-intro">A student-led aerospace engineering society at Imperial College London. This quad tailsitter is our 2027 competition concept—combining vertical take-off with fixed-wing cruise.</p>
+            <p class="hero-intro">A student-led aerospace engineering society at Imperial College London.</p>
             <div class="hero-ctas">
               <a class="btn btn-blue" href="sponsors.html">PARTNER WITH US</a>
               <a class="btn btn-outline" href="teams.html">EXPLORE TEAMS</a>
             </div>
-          </div>
-
-          <ol class="flight-phases" id="phases" aria-label="Flight phases">
-            <li class="on"><i></i><strong>Lift-off</strong><span>Vertical take-off on Queen's Lawn with four rotors.</span></li>
-            <li><i></i><strong>Climb</strong><span>Vertical ascent past Queen's Tower without a runway.</span></li>
-            <li><i></i><strong>Transition</strong><span>Pitch-over into level fixed-wing flight.</span></li>
-            <li><i></i><strong>Cruise</strong><span>Efficient wing-borne flight to the target zone.</span></li>
-            <li><i></i><strong>Release</strong><span>Controlled payload drop and loiter observation.</span></li>
-          </ol>
         </div>
-
-        <div class="flight-cue" id="cue">SCROLL TO FLY</div>
       </div>
     </section>
 
@@ -69,7 +54,7 @@
     <section class="grid-band border-top">
       <div class="container split-50 datum-corners">
         <div class="cell-pad cell-border-right glow-left">
-          <p class="lead-copy">Founded in 2016 in the Department of Aeronautics, ICAV brings together 40+ student engineers each year to design, build, and fly an autonomous aircraft for the <a class="text-link" href="https://www.imeche.org/events/challenges/uas-challenge" target="_blank" rel="noopener">IMechE UAS Challenge ↗</a>.</p>
+          <p class="lead-copy">Founded in 2016 in the Department of Aeronautics, ICAV brings together 50+ student engineers each year to design, build, and fly an autonomous aircraft for the <a class="text-link" href="https://www.imeche.org/events/challenges/uas-challenge" target="_blank" rel="noopener">IMechE UAS Challenge ↗</a>.</p>
           <p class="body-copy">Our 2027 concept is a 10 kg quad tailsitter built to launch vertically from unprepared ground, transition into 18 m/s cruise, and deliver a 3 kg payload.</p>
           <div class="spec-grid-4">
             <div class="spec-cell"><strong>10 <small>kg</small></strong><span>DESIGN MTOW</span></div>
@@ -77,7 +62,6 @@
             <div class="spec-cell"><strong>18 <small>m/s</small></strong><span>TARGET CRUISE</span></div>
             <div class="spec-cell"><strong>3 <small>kg</small></strong><span>PAYLOAD</span></div>
           </div>
-          <p class="mono-note">Preliminary targets from the 2026/27 concept paper. Drag 3D model to orbit.</p>
         </div>
         <div class="cad-viewport">
           <canvas id="concept-canvas" aria-label="Rotating 3D CAD geometry of the 2027 quad tailsitter"></canvas>
@@ -85,8 +69,7 @@
             <button id="cad-mode-toggle" class="cad-toggle-btn" type="button">VIEW: WIREFRAME</button>
           </div>
           <div class="cad-overlay-bottom">
-            <span>SPAN 2.20M</span>
-            <span>QUAD TAILSITTER</span>
+            <span>Drag to move the model.</span>
           </div>
         </div>
       </div>
@@ -96,7 +79,6 @@
     <section class="grid-band border-top">
       <div class="container breather-row">
         <h2>AIRFRAME LINEAGE</h2>
-        <a class="btn btn-outline" href="teams.html#previous-designs">FLY-OFF ARCHIVE</a>
       </div>
     </section>
 
@@ -105,17 +87,17 @@
         <a class="lineage-cell" href="teams.html#previous-designs">
           <div class="lineage-media"><img src="assets/phoenix.png" alt="Phoenix 2024-25 aircraft"></div>
           <div class="lineage-meta">
-            <h3>PHOENIX</h3>
+            <h3>PHOENIX (2023-2024)</h3>
           </div>
         </a>
         <a class="lineage-cell" href="teams.html#previous-designs">
           <div class="lineage-media"><img src="assets/stratus.jpeg" alt="Stratus 2025-26 aircraft"></div>
           <div class="lineage-meta">
-            <h3>STRATUS</h3>
+            <h3>STRATUS (2025-2026)</h3>
           </div>
         </a>
         <div class="lineage-cell lineage-current">
-          <div class="lineage-media"><img src="assets/aircraft-2027.png" alt="2027 Quad Tailsitter concept"></div>
+          <div class="lineage-media"><img src="assets/2027_concept.png" alt="2027 Quad Tailsitter concept"></div>
           <div class="lineage-meta">
             <h3>2027 CONCEPT</h3>
           </div>
@@ -123,11 +105,43 @@
       </div>
     </section>
 
+    <!-- 6. Competition Track Record -->
+    <section class="grid-band border-top">
+      <div class="container breather-row">
+        <h2>COMPETITION TRACK RECORD</h2>
+      </div>
+    </section>
+
+    <section class="grid-band border-top">
+      <div class="container record-list">
+        <div class="record-row">
+          <span class="record-year">2026</span>
+          <span class="record-text"> <strong> 6th of 54</strong> in design <br /> 38th of 54 overall </span>
+        </div>
+        <div class="record-row">
+          <span class="record-year">2024</span>
+          <span class="record-text">20th of 37</span>
+        </div>
+        <div class="record-row">
+          <span class="record-year">2023</span>
+          <span class="record-text">16th of 28</span>
+        </div>
+        <div class="record-row">
+          <span class="record-year">2021</span>
+          <span class="record-text"><strong>Scrutineering, Airworthiness and Most Promise awards</strong></span>
+        </div>
+        <div class="record-row">
+          <span class="record-year">2020</span>
+          <span class="record-text"><strong>Highly Commended for Design</strong>, and for <strong>Safety &amp; Airworthiness</strong>.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
     <!-- 4. 4-Column Engineering Teams Grid -->
     <section class="grid-band border-top">
       <div class="container breather-row">
         <h2>ENGINEERING TEAMS</h2>
-        <a class="btn btn-white" href="teams.html">EXPLORE TEAMS</a>
       </div>
     </section>
 
@@ -139,7 +153,7 @@
           </div>
           <div class="team-cell-body">
             <h3>AERODYNAMICS</h3>
-            <p>Planform sizing, Ansys CFD, and hover-to-cruise stability.</p>
+            <p>Flight dynamics, stability, VLM tools, CFD, X-PLANE simulations...</p>
             <span class="cell-action">EXPLORE TEAMS →</span>
           </div>
         </a>
@@ -150,29 +164,29 @@
           </div>
           <div class="team-cell-body">
             <h3>STRUCTURES &amp; MFG</h3>
-            <p>Composite layup, FEA validation, CNC tooling, and 3D printing.</p>
+            <p>Structural design, FEA validation, CNC tooling, 3D printing, composite layups, loading tests...</p>
             <span class="cell-action">EXPLORE TEAMS →</span>
           </div>
         </a>
 
         <a class="team-cell" href="teams.html#avionics">
           <div class="team-cell-media">
-            <img src="assets/avionics.jpg" alt="Avionics flight controller schematic">
+            <img src="assets/avionics.png" alt="Avionics flight controller schematic">
           </div>
           <div class="team-cell-body">
             <h3>AVIONICS &amp; CONTROL</h3>
-            <p>Transition control laws, state estimation, and telemetry.</p>
+            <p>Control laws, control tuning, PCB design, wiring, soldering, safety compliance </p>
             <span class="cell-action">EXPLORE TEAMS →</span>
           </div>
         </a>
 
         <a class="team-cell" href="teams.html#payload">
           <div class="team-cell-media">
-            <img src="assets/payload.jpg" alt="Payload water release schematic">
+            <img src="assets/payload.jpeg" alt="Payload water release schematic">
           </div>
           <div class="team-cell-body">
             <h3>PAYLOAD SYSTEMS</h3>
-            <p>Integrated 3 kg water tank and servo release mechanism.</p>
+            <p>CAD, CFD, hands-on prototype work...</p>
             <span class="cell-action">EXPLORE TEAMS →</span>
           </div>
         </a>
@@ -197,57 +211,15 @@
             <a class="btn btn-outline" href="mailto:icavproject@gmail.com?subject=ICAV%20Sponsorship%20Enquiry">ICAVPROJECT@GMAIL.COM</a>
           </div>
         </div>
-        <div class="cell-bleed">
-          <img src="assets/comp2026.jpeg" alt="ICAV engineers with Stratus at the 2026 IMechE UAS Challenge scrutineering tent" style="object-position: center 22%;">
+        <div class="cell-bleed partner-photo-cell">
+          <img src="assets/comp2026.jpeg" alt="ICAV engineers with Stratus at the 2026 IMechE UAS Challenge scrutineering tent" style="object-position: center 32%;">
         </div>
       </div>
     </section>
-
-    <!-- 6. Competition Track Record -->
-    <section class="grid-band border-top">
-      <div class="container breather-row">
-        <h2>COMPETITION TRACK RECORD</h2>
-        <a class="btn btn-outline" href="teams.html#previous-designs">PREVIOUS AIRCRAFT</a>
-      </div>
-    </section>
-
-    <section class="grid-band border-top">
-      <div class="container record-list">
-        <div class="record-row">
-          <span class="record-year">2026</span>
-          <span class="record-text">38th of 54 overall (267/1,305). <strong>Total Design 237/350, 6th of 54</strong> (Bath, the champions: 236).</span>
-        </div>
-        <div class="record-row">
-          <span class="record-year">2025</span>
-          <span class="record-text">Not among the 32 fly-off teams.</span>
-        </div>
-        <div class="record-row">
-          <span class="record-year">2024</span>
-          <span class="record-text">20th of 37 (291 points).</span>
-        </div>
-        <div class="record-row">
-          <span class="record-year">2023</span>
-          <span class="record-text">16th of 28 (212 points), no flight-demo points.</span>
-        </div>
-        <div class="record-row">
-          <span class="record-year">2021</span>
-          <span class="record-text"><strong>Scrutineering, Airworthiness and Most Promise awards</strong> — IMechE 2021 fly-off.</span>
-        </div>
-        <div class="record-row">
-          <span class="record-year">2020</span>
-          <span class="record-text"><strong>Highly Commended for Design</strong>, and for <strong>Safety &amp; Airworthiness</strong>.</span>
-        </div>
-      </div>
-    </section>
-  </main>
 
   <footer class="site-footer">
     <div class="footer-glow">
       <div class="container footer-grid">
-        <div class="footer-brand">
-          <img class="brand-logo" src="assets/icav-logo-white.png" alt="ICAV">
-          <p class="footer-lockup"><strong>ICAV.</strong> IMPERIAL COLLEGE LONDON.</p>
-        </div>
         <div class="footer-col">
           <a href="index.html">Home</a>
           <a href="teams.html">Teams</a>
